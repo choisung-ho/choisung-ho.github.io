@@ -25,17 +25,29 @@
     <figure class="detail-cover"><img src="../../assets/projects/infer-ci-1.svg" alt="infer-ci 기반 AI 평가 신뢰구간 자동화 표지" fetchpriority="high"></figure>
     <div class="detail-content">
 <h2>제가 맡은 일</h2>
-<p>비인텔리전스글로벌 산학협력에서 기존 평가 라이브러리 infer-ci의 Python 호환성 테스트와 신뢰구간 API 변경을 맡았습니다.</p>
-<h2>Python 3.13.2 핵심 API 테스트</h2>
-<p>외부 데이터나 모델을 내려받지 않아도 실행할 수 있도록 작은 입력값으로 분류·회귀 평가 API를 검사하는 테스트를 정리했습니다. macOS의 CPython 3.13.2에서 핵심 API 테스트 21개가 통과했습니다.</p>
-<h2 id="grouped-bootstrap">기존 API에 그룹 단위 신뢰구간 추가</h2>
-<p>한 사람이 여러 번 관측된 데이터에서 같은 사람의 관측값을 한 묶음으로 뽑을 수 있게 했습니다. 기존 부트스트랩 로직을 찾아 이진 분류 API에 <code>groups</code> 인자를 연결하는 변경을 PR로 올렸습니다. 선택된 그룹의 행을 모두 사용하고, 그룹이 하나일 때는 점추정값과 경고를 반환하도록 테스트했습니다.</p>
-<p>10개 그룹의 모의 데이터에서 정확도는 두 방식 모두 0.800이었습니다. 95% 신뢰구간은 행 단위로 뽑았을 때 0.745~0.850, 그룹 단위로 뽑았을 때 0.500~1.000이었습니다. 이 변경은 2026년 12월 10일 개발 브랜치에 반영됐습니다.</p>
-<h2>코드와 검증 기록</h2>
+<p>우송대학교와 비인텔리전스글로벌의 산학협력에서 AI 모델의 평가 점수에 신뢰구간을 함께 붙이는 Python 라이브러리 infer-ci에 기여했습니다. 평가 API 변경과 테스트를 맡았고, 얼굴 인식 출입 기록을 평가할 때 쓸 데이터와 노트북도 정리했습니다.</p>
+<p><a href="https://github.com/humblebeeai/infer-ci">infer-ci GitHub 저장소</a></p>
+
+<h2 id="grouped-bootstrap">같은 사람의 관측값을 묶어 신뢰구간 계산</h2>
+<p>한 사람이 여러 번 등장하는 데이터에서는 관측값끼리 서로 관련될 수 있습니다. 이진 분류 API <code>binary_metric_ci</code>에 <code>groups</code>를 넘기면 기존 부트스트랩 로직에서 같은 사람의 관측값을 한 묶음으로 뽑도록 연결했습니다. 그룹이 하나일 때는 점추정값을 남기고, 신뢰구간은 비워 둔 채 경고를 반환하도록 테스트했습니다.</p>
+<p>10개 그룹에 관측값이 20개씩 있는 모의 데이터에서 정확도는 두 방식 모두 0.800이었습니다. 95% 신뢰구간은 행 단위로 뽑았을 때 0.745~0.850, 그룹 단위로 뽑았을 때 0.500~1.000이었습니다. 변경은 2026년 12월 10일 <code>dev</code>에 병합됐습니다.</p>
+<p><a href="https://github.com/humblebeeai/infer-ci/pull/94">그룹 단위 부트스트랩 API 및 검증 기록 · PR #94</a></p>
+
+<h2 id="chokepoint-attendance">ChokePoint 출입 시각과 신원 평가</h2>
+<p>기존 예측과 기준 라벨로 Portal 2의 네 시퀀스를 비교했습니다. 첫 기준 프레임에서 ±1초 안에 기록된 건은 100건 중 65건이었습니다. 이 범위를 벗어난 기록은 프레임과 라벨을 다시 확인했고, 신원이 맞은 건은 100건 중 99건이었습니다. 이 결과를 노트북과 한영 문서에 정리했습니다. 변경은 2026년 12월 9일 <code>dev</code>에 병합됐습니다.</p>
+<p><a href="https://github.com/humblebeeai/infer-ci/pull/92">4개 시퀀스 평가 노트북·문서 · PR #92</a></p>
+
+<h2>평가 데이터와 예측 결과 준비</h2>
 <ul>
-<li><a href="https://github.com/humblebeeai/infer-ci/pull/41">Python 3.13.2 핵심 API 테스트 (#41)</a></li>
-<li><a href="https://github.com/humblebeeai/infer-ci/pull/94">그룹 단위 부트스트랩 API 변경 (#94)</a></li>
-<li><a href="https://github.com/humblebeeai/infer-ci/pull/39">한국어 README와 문서 탐색 메뉴 정리 (#39)</a></li>
+<li>압축 파일을 이어받고, 원본 프레임 번호와 촬영일·카메라 구분을 유지해 XML 라벨을 읽는 로더를 추가했습니다. <a href="https://github.com/humblebeeai/infer-ci/pull/62">ChokePoint 데이터 로더 · PR #62</a></li>
+<li>기존 InsightFace 모델로 25명을 등록하고 이틀치 영상의 얼굴 검출 결과 2,247행을 CSV로 정리했습니다. 출력 결과를 XML 라벨과 대조했습니다. <a href="https://github.com/humblebeeai/infer-ci/pull/63">InsightFace 예측 스크립트 · PR #63</a></li>
+<li>별도 출입 기록에서 기준과 시스템 시각이 모두 있는 596쌍을 뽑아 시각 오차와 95% 신뢰구간을 계산하는 노트북을 만들었습니다. <a href="https://github.com/humblebeeai/infer-ci/pull/61">출입 시각 오차 평가 · PR #61</a></li>
+</ul>
+
+<h2>Python 호환성 테스트와 한국어 문서</h2>
+<ul>
+<li>외부 데이터와 모델 없이 실행할 수 있도록 분류·회귀 핵심 API 테스트를 작성했습니다. macOS의 CPython 3.13.2에서 해당 테스트 21개가 통과했습니다. <a href="https://github.com/humblebeeai/infer-ci/pull/41">Python 3.13.2 핵심 API 테스트 · PR #41</a></li>
+<li>팀의 한국어 설치·빠른 시작 문서를 기존 메뉴에 연결하고 README의 링크와 예제를 영문과 맞췄습니다. <a href="https://github.com/humblebeeai/infer-ci/pull/39">한국어 문서와 README · PR #39</a></li>
 </ul>
     </div>
   </article>
