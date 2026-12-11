@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>우송대학교 사무직원 교육역량 분석·보고서 자동화 · 최성호 포트폴리오</title>
+<meta name="description" content="사무직원 교육 자료를 Python으로 정리해 Flask 대시보드에 표시하고 Gemini로 보고서 설명 문장을 생성했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="최성호 포트폴리오">
+<meta property="og:title" content="우송대학교 교육역량 분석과 보고서 자동화">
+<meta property="og:description" content="사무직원 교육 자료를 Python으로 정리해 Flask 대시보드에 표시하고 Gemini로 보고서 설명 문장을 생성했습니다.">
+<meta property="og:url" content="https://choisung-ho.github.io/projects/education-analytics/">
+<meta property="og:image" content="https://choisung-ho.github.io/assets/share/education-analytics.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="우송대학교 교육역량 분석과 보고서 자동화 표지">
+<link rel="canonical" href="https://choisung-ho.github.io/projects/education-analytics/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -25,14 +39,14 @@
     <figure class="detail-cover"><img src="../../assets/projects/education-analytics-1.svg" alt="우송대학교 사무직원 교육역량 분석·보고서 자동화 표지" fetchpriority="high"></figure>
     <div class="detail-content">
 <h2>제가 맡은 일</h2>
-<p>우송대학교의 사무직원 교육 자료를 정리하고, 연도·부서별 현황을 볼 수 있는 Flask 대시보드와 보고서 생성 기능을 만들었습니다. 자료 수집과 전처리부터 분류 기준, 보고서 숫자 확인까지 맡았습니다.</p>
+<p>우송대학교 사무직원 교육 자료를 정리해 연도·부서별 현황을 볼 수 있는 Flask 대시보드와 보고서 생성 기능을 만들었습니다. 자료를 모아 전처리한 뒤 분류 기준을 정하고 보고서에 들어가는 숫자까지 확인했습니다.</p>
 <h2>문서 형식이 달라도 같은 기준으로 집계</h2>
-<p>HWP·PDF·DOCX·Excel에서 본문과 연도·부서 같은 정보를 뽑아 같은 형식으로 저장했습니다. 연도나 부서 이름이 다르게 적힌 자료를 보정하고, 중복이 집계에 들어가지 않도록 규칙을 뒀습니다.</p>
+<p>연도·부서별로 집계하기 전에 HWP·PDF·DOCX·Excel에서 뽑은 본문과 연도·부서 정보를 한 형식으로 저장하고 자료마다 다르게 쓰인 연도와 부서 이름을 통일한 뒤 중복 자료를 걸러냈습니다.</p>
 <p>IT·영어·직무 역량을 분류할 때는 구절에 3점, 전문용어에 2점, 일반 키워드에 1점을 줬습니다. 페이지 수의 차이도 반영해 긴 문서에 점수가 쏠리지 않도록 했습니다.</p>
 <h2>보고서 문장에 Gemini 연결</h2>
-<p>Python에서 집계한 수치를 대시보드와 보고서에 쓰고, Gemini에는 집계 결과를 넘겨 설명 문장을 만들도록 했습니다. 생성에 실패하면 기본 문장으로 보고서를 만들 수 있게 했습니다.</p>
+<p>Python에서 집계한 수치를 대시보드와 보고서에 넣었습니다. Gemini에는 그 수치를 넘겨 설명 문장을 작성하게 했습니다. 문장 생성에 실패해도 기본 문장으로 보고서를 만들 수 있게 했습니다.</p>
 <h2>집계와 출력 결과</h2>
-<p>2023~2025년 자료에서 54개 부서의 개인 분석 레코드 350건을 집계했습니다. 연도·부서별 결과는 대시보드에서 확인할 수 있고, Word 보고서와 PowerPoint 자료를 생성하도록 구성했습니다.</p>
+<p>2023~2025년 자료에서 54개 부서의 개인 분석 레코드 350건을 집계했습니다. 연도·부서별 결과는 대시보드에 표시했습니다. 같은 집계 결과로 Word 보고서와 PowerPoint 자료도 만들 수 있게 했습니다.</p>
 <figure class="detail-figure"><a href="../../assets/projects/education-analytics-2.png" target="_blank" rel="noopener" aria-label="역량 카테고리별 가중치와 연도별 점유율 차트 원본 이미지 보기 (새 탭)"><img src="../../assets/projects/education-analytics-2.png" alt="역량 카테고리별 가중치와 연도별 점유율 차트" width="2880" height="968" loading="lazy" decoding="async"></a><figcaption>역량 카테고리별 가중치와 연도별 점유율 차트</figcaption></figure><figure class="detail-figure"><a href="../../assets/projects/education-analytics-3.png" target="_blank" rel="noopener" aria-label="연도별 계획·결과 문서 대시보드 원본 이미지 보기 (새 탭)"><img src="../../assets/projects/education-analytics-3.png" alt="연도별 계획·결과 문서 대시보드" width="2880" height="584" loading="lazy" decoding="async"></a><figcaption>연도별 계획·결과 문서 대시보드</figcaption></figure><figure class="detail-figure"><a href="../../assets/projects/education-analytics-4.png" target="_blank" rel="noopener" aria-label="3개년 직무 교육 성과 대시보드의 분류 기준과 가중 방식 원본 이미지 보기 (새 탭)"><img src="../../assets/projects/education-analytics-4.png" alt="3개년 직무 교육 성과 대시보드의 분류 기준과 가중 방식" width="2880" height="1800" loading="lazy" decoding="async"></a><figcaption>3개년 직무 교육 성과 대시보드의 분류 기준과 가중 방식</figcaption></figure>
     </div>
   </article>

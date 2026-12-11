@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>AWS 3-Tier 서비스 모니터링·운영 · 최성호 포트폴리오</title>
+<meta name="description" content="FastAPI 접수 서비스의 CloudWatch 대시보드와 경보를 구성했습니다. WAS 5xx 알림과 부하·장애 시험에서 확인한 내용을 정리했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="최성호 포트폴리오">
+<meta property="og:title" content="AWS 3-Tier | 접수 서비스 모니터링과 운영">
+<meta property="og:description" content="FastAPI 접수 서비스의 CloudWatch 대시보드와 경보를 구성했습니다. WAS 5xx 알림과 부하·장애 시험에서 확인한 내용을 정리했습니다.">
+<meta property="og:url" content="https://choisung-ho.github.io/projects/aws-3-tier/">
+<meta property="og:image" content="https://choisung-ho.github.io/assets/share/aws-3-tier.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AWS 3-Tier | 접수 서비스 모니터링과 운영 표지">
+<link rel="canonical" href="https://choisung-ho.github.io/projects/aws-3-tier/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -25,16 +39,16 @@
     <figure class="detail-cover"><img src="../../assets/projects/aws-3-tier-1.svg" alt="AWS 3-Tier 서비스 모니터링·운영 표지" fetchpriority="high"></figure>
     <div class="detail-content">
 <h2>제가 맡은 일</h2>
-<p>베스핀글로벌 멀티클라우드 과정에서 만든 접수 서비스의 모니터링을 담당했습니다. CloudWatch 대시보드와 경보를 구성하고, 부하·장애 시험에서 지표와 로그를 대조한 내용을 기록했습니다.</p>
+<p>베스핀글로벌 멀티클라우드 과정에서 만든 접수 서비스의 모니터링을 담당했습니다. CloudWatch 대시보드와 경보를 구성했습니다. 부하를 주거나 장애를 재현했을 때 지표와 로그에 나타난 변화도 기록했습니다.</p>
 <h2>오류가 난 구간 확인</h2>
-<p>접수 요청이 들어오는 순서에 맞춰 대상 상태, 요청량, 5xx 오류, 응답시간, 서버·DB 지표를 배치했습니다. 부하 시험 뒤에는 CloudWatch에서 오류가 늘어난 시간대를 찾고, 서버 로그의 시간을 한국 시간으로 맞춰 같은 구간을 비교했습니다.</p>
+<p>접수 요청이 들어오는 순서에 맞춰 대상 상태, 요청량, 5xx 오류, 응답시간, 서버·DB 지표를 배치했습니다. 부하 시험 뒤에는 CloudWatch에서 오류가 늘어난 시간대를 찾은 다음 기록 시간대가 다른 로드밸런서 지표와 서버 로그를 한국 시간에 맞춰 놓고 같은 구간의 요청과 오류 기록을 비교했습니다.</p>
 <figure class="detail-figure"><a href="../../assets/projects/aws-3-tier-2.png" target="_blank" rel="noopener" aria-label="CloudWatch 대시보드의 대상 상태, WAS 인스턴스 수, 요청량, 응답시간 원본 이미지 보기 (새 탭)"><img src="../../assets/projects/aws-3-tier-2.png" alt="CloudWatch 대시보드의 대상 상태, WAS 인스턴스 수, 요청량, 응답시간" width="1408" height="552" loading="lazy" decoding="async"></a><figcaption>CloudWatch 대시보드의 대상 상태, WAS 인스턴스 수, 요청량, 응답시간</figcaption></figure>
 <h2>WAS 5xx 알림 점검</h2>
 <p>WAS 로그의 5xx를 CloudWatch 경보에 연결했습니다. 2026년 10월 27일 시험에서 5xx 지표, 경보 상태 변화, SNS 이메일 수신을 대조했습니다. 앱 로그를 보는 경보와 별도로 내부 ALB가 기록한 대상 서버의 5xx를 볼 수 있도록 경보를 추가했습니다.</p>
 <figure class="detail-figure"><a href="../../assets/projects/aws-3-tier-3.png" target="_blank" rel="noopener" aria-label="CloudWatch의 WAS 로그 5xx 지표와 경보 임계값 원본 이미지 보기 (새 탭)"><img src="../../assets/projects/aws-3-tier-3.png" alt="CloudWatch의 WAS 로그 5xx 지표와 경보 임계값" width="2496" height="654" loading="lazy" decoding="async"></a><figcaption>CloudWatch의 WAS 로그 5xx 지표와 경보 임계값</figcaption></figure>
 <figure class="detail-figure"><a href="../../assets/projects/aws-3-tier-4.png" target="_blank" rel="noopener" aria-label="CloudWatch 경보 이력에 기록된 정상 → 경보 상태 전환 원본 이미지 보기 (새 탭)"><img src="../../assets/projects/aws-3-tier-4.png" alt="CloudWatch 경보 이력에 기록된 정상 → 경보 상태 전환" width="1860" height="61" loading="lazy" decoding="async"></a><figcaption>CloudWatch 경보 이력에 기록된 정상 → 경보 상태 전환</figcaption></figure>
 <h2>상태 검사로 놓친 오류</h2>
-<p>팀 장애 시험에서 DB 연결을 끊은 WAS가 <code>/health</code>에는 계속 200을 응답했습니다. 접수 요청의 오류 기록을 함께 보고, 상태 검사만으로는 DB 연결 오류를 잡을 수 없다는 점을 운영 문서에 남겼습니다.</p>
+<p>팀 장애 시험에서 DB 연결을 끊은 뒤에도 WAS의 <code>/health</code>는 계속 HTTP 200을 반환했습니다. 접수 요청에는 오류가 기록돼 있었고 이 상태 검사만으로는 DB 연결 문제를 찾을 수 없다는 점을 운영 문서에 남겼습니다.</p>
     </div>
   </article>
   <footer>최성호 · AI 서비스 개발 포트폴리오</footer>

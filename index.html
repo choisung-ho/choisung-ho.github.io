@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>최성호 포트폴리오</title>
-<meta name="description" content="최성호의 AI 서비스 개발 포트폴리오. Python 백엔드, Gemini API 연동, RAG, AI 평가 프로젝트에서 맡은 일.">
+<meta name="description" content="하루매듭의 Gemini·RAG 기능 구현, 우송대학교 교육 보고서 자동화, infer-ci 평가 API 등 최성호가 프로젝트에서 맡은 일을 정리했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="최성호 포트폴리오">
+<meta property="og:title" content="최성호 | AI 서비스 개발 포트폴리오">
+<meta property="og:description" content="하루매듭의 Gemini·RAG 기능 구현, 우송대학교 교육 보고서 자동화, infer-ci 평가 API 등 최성호가 프로젝트에서 맡은 일을 정리했습니다.">
+<meta property="og:url" content="https://choisung-ho.github.io/">
+<meta property="og:image" content="https://choisung-ho.github.io/assets/share/portfolio.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="최성호 | AI 서비스 개발 포트폴리오 표지">
+<link rel="canonical" href="https://choisung-ho.github.io/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -28,7 +41,7 @@
   <div class="hero">
     <p class="eyebrow">AI 서비스 개발 포트폴리오</p>
     <h1 class="thesis">Python으로 AI 기능을 서비스에 연결했습니다.</h1>
-    <p class="hero-sub">하루매듭에서는 PM을 맡고, 사진과 영상을 분석하고 일상 기록을 찾아 답하는 AI 기능 구현에 참여했습니다. 우송대학교에서는 교육 자료를 읽어 집계하고 보고서를 만드는 일을 자동화했습니다.</p>
+    <p class="hero-sub">하루매듭에서는 PM을 맡아 Gemini로 사진과 영상을 분석하는 기능과 일상 기록을 찾아 답하는 기능을 만드는 데 참여했습니다. 우송대학교에서는 교육 자료를 집계해 보고서를 만드는 일을 자동화했습니다.</p>
     <p class="meta-line"><span>우송대학교</span><span>AI·빅데이터학과</span><span>2028.02 졸업 예정</span></p>
     <div class="project-links">
       <a class="project-link" href="projects/harumaedeup/#memory-search">하루매듭 기억 검색 →</a>
@@ -39,8 +52,8 @@
   <section id="about">
     <div class="section-head"><h2 class="section-title">About</h2><span class="section-num">01</span></div>
     <div class="about-body">
-      <p>우송대학교 AI·빅데이터학과에 재학 중입니다. 기능을 만든 뒤에는 직접 요청을 보내 보고, 저장한 데이터가 화면에 잘 돌아오는지 확인합니다.</p>
-      <p>접수 서비스의 오류를 살펴볼 때는 로그마다 기록 시간대가 달랐습니다. 한국 시간으로 맞춘 뒤 로드밸런서의 오류 지표와 서버 로그를 대조했고, 확인한 내용은 팀 운영 문서에 남겼습니다.</p>
+      <p>우송대학교 AI·빅데이터학과에 재학 중입니다. 기능을 만든 뒤에는 직접 요청을 보내 저장한 내용이 화면에 다시 나오는지 확인합니다.</p>
+      <p>접수 서비스에서 오류를 살펴보니 로그마다 기록 시간대가 달랐습니다. 시간을 한국 기준으로 맞춰 로드밸런서의 오류 지표와 서버 로그를 대조한 뒤 확인한 내용을 팀 운영 문서에 남겼습니다.</p>
     </div>
   </section>
 
@@ -53,7 +66,7 @@
         <span class="status">Completed</span>
       </div>
       <p class="project-timeline">2025.12 – 2026.02 · 비트교육 고급과정 팀 프로젝트</p>
-      <p class="project-desc">초기 치매 환자의 기억 회상을 돕는 팀 프로젝트입니다. 사진과 영상은 Gemini로 분석하고, 질문과 관련된 일상 기록을 찾아 답변에 활용합니다. 사진·영상 분석은 Google Cloud(GCP)에서 백그라운드로 처리하도록 구성했습니다.</p>
+      <p class="project-desc">초기 치매 환자의 기억 회상을 돕는 팀 프로젝트입니다. Gemini로 사진과 영상을 분석합니다. 질문을 받으면 관련된 일상 기록을 찾아 답변에 활용합니다. 사진·영상 분석은 Google Cloud(GCP)에서 백그라운드로 처리하도록 구성했습니다.</p>
       <p class="project-role"><b>맡은 역할</b> · PM, Gemini 멀티모달 분석과 기억 검색(RAG) 구현 참여</p>
       <ul class="project-tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Gemini API</li><li class="tag">RAG</li><li class="tag">Google Cloud(GCP)</li></ul>
       <p class="project-detail-label" aria-hidden="true">상세 보기 <span>→</span></p>
@@ -65,7 +78,7 @@
         <span class="status">Completed</span>
       </div>
       <p class="project-timeline">2026.03 – 2026.05 · 우송대학교</p>
-      <p class="project-desc">HWP·PDF·엑셀로 흩어진 교육 자료를 Python으로 정리하고, 연도와 부서별로 찾아볼 수 있게 Flask 대시보드를 만들었습니다. 보고서에 들어갈 숫자는 코드에서 계산하고, Gemini에는 결과를 문장으로 정리하는 일만 맡겼습니다.</p>
+      <p class="project-desc">HWP·PDF·엑셀로 흩어진 교육 자료를 Python으로 정리해 연도와 부서별로 볼 수 있는 Flask 대시보드를 만들었습니다. 보고서에 들어갈 숫자도 Python에서 집계했습니다. Gemini에는 그 숫자를 넘겨 설명 문장만 쓰도록 했습니다.</p>
       <p class="project-role"><b>직접 맡은 일</b> · 문서 전처리, 분류 기준 설계, 대시보드와 보고서 자동 생성</p>
       <ul class="project-tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">SQLite</li><li class="tag">Gemini API</li><li class="tag">Chart.js</li></ul>
       <p class="project-detail-label" aria-hidden="true">상세 보기 <span>→</span></p>
@@ -93,7 +106,7 @@
         <span class="status">Completed</span>
       </div>
       <p class="project-timeline">2026.03 – 2026.06 · 캡스톤디자인 팀 프로젝트 (Team DocuForge)</p>
-      <p class="project-desc">기술 문서를 바탕으로 학습용 질문·답변을 만드는 캡스톤 팀 프로젝트입니다. 저는 HP 매뉴얼에서 추출한 이미지를 분류하고, 같은 답을 묻는 질문을 여러 표현으로 늘리는 작업을 맡았습니다.</p>
+      <p class="project-desc">기술 문서를 바탕으로 학습용 질문·답변을 만드는 캡스톤 팀 프로젝트입니다. 저는 HP 매뉴얼에서 추출한 이미지를 분류했습니다. 같은 답을 얻을 수 있도록 묻는 표현을 바꿔 질문도 늘렸습니다.</p>
       <p class="project-role"><b>직접 맡은 일</b> · HP 매뉴얼 이미지 분류, 질문 데이터 증강</p>
       <ul class="project-tags"><li class="tag">Python</li><li class="tag">PDF</li><li class="tag">Q&amp;A</li><li class="tag">데이터 증강</li></ul>
       <div class="project-links">
@@ -109,7 +122,7 @@
         <span class="status">Completed</span>
       </div>
       <p class="project-timeline">2026.10 – 2026.11 · 베스핀글로벌 멀티클라우드 과정 팀 프로젝트</p>
-      <p class="project-desc">FastAPI 접수 서비스의 모니터링을 맡았습니다. CloudWatch에 요청량·응답시간·5xx 오류 지표를 배치하고, 부하 시험 중에는 로드밸런서 지표와 서버 로그를 같은 시간대로 맞춰 비교했습니다.</p>
+      <p class="project-desc">FastAPI 접수 서비스의 모니터링을 맡았습니다. CloudWatch에 요청량·응답시간·5xx 오류 지표를 배치했습니다. 부하 시험에서는 로드밸런서 지표와 서버 로그를 같은 시간대로 맞춰 비교했습니다.</p>
       <p class="project-role"><b>직접 맡은 일</b> · 대시보드·경보 구성, WAS 5xx 알림 확인, 부하 시험 로그 분석</p>
       <ul class="project-tags"><li class="tag">CloudWatch</li><li class="tag">SNS</li><li class="tag">ALB</li><li class="tag">FastAPI</li></ul>
       <p class="project-detail-label" aria-hidden="true">상세 보기 <span>→</span></p>
